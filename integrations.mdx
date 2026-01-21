@@ -1,0 +1,148 @@
+---
+title: Integrations and Connections
+description: Learn how to integrate Arjun with third-party tools and services to streamline your documentation workflow.
+---
+
+## Overview
+
+Connect Arjun to your favorite tools to automate documentation workflows, sync content, and enhance collaboration. You can integrate with communication apps, version control systems, and custom APIs. Start with pre-built connections or build your own using webhooks and the Arjun API.
+
+<Callout kind="info">
+  All integrations require an active Arjun account. Generate your `{API_KEY}` from the dashboard at https://dashboard.example.com/settings/api.
+</Callout>
+
+## Third-Party App Connections
+
+Arjun supports seamless connections to popular services. Use the dashboard to authorize and configure each integration.
+
+<Columns cols={3}>
+  <Card title="Slack" icon="message-circle" href="https://dashboard.example.com/integrations/slack">
+    Send documentation updates and notifications directly to Slack channels.
+  </Card>
+  <Card title="GitHub" icon="github" href="https://dashboard.example.com/integrations/github">
+    Sync docs with repositories for automated PR reviews and deployments.
+  </Card>
+  <Card title="Google Drive" icon="file-text" href="https://dashboard.example.com/integrations/drive">
+    Import and export docs between Arjun and Google Drive folders.
+  </Card>
+</Columns>
+
+## Webhook Configuration
+
+Set up webhooks to receive real-time events from Arjun, such as document updates or user actions. Follow these steps to create a webhook.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to https://dashboard.example.com/settings/webhooks and click "New Webhook".
+  </Step>
+  <Step title="Add Endpoint URL" icon="link">
+    Enter your endpoint, like `https://your-webhook-url.com/arjun-events`.
+  </Step>
+  <Step title="Select Events" icon="zap">
+    Choose events such as `doc.updated` or `user.invited`.
+  </Step>
+  <Step title="Verify and Save" icon="check-circle">
+    Test the webhook and save. Arjun sends a verification payload.
+  </Step>
+</Steps>
+
+## API Integration Basics
+
+Use the Arjun REST API for custom integrations. Authenticate requests with your `{API_KEY}` in the `Authorization` header.
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer `{YOUR_API_KEY}`
+</ParamField>
+
+<ParamField header="Content-Type" param-type="string" required="true">
+  `application/json`
+</ParamField>
+
+Here is an example to create a new document:
+
+<CodeGroup tabs="JavaScript,Python,cURL">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/documents', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      title: 'New Doc',
+      content: 'Hello from Arjun API!'
+    })
+  });
+  const doc = await response.json();
+  console.log(doc.id);
+  ```
+  ```python
+  import requests
+
+  headers = {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+  }
+  data = {
+      'title': 'New Doc',
+      'content': 'Hello from Arjun API!'
+  }
+  response = requests.post('https://api.example.com/v1/documents', headers=headers, json=data)
+  print(response.json()['id'])
+  ```
+  ```bash
+  curl -X POST https://api.example.com/v1/documents \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "title": "New Doc",
+      "content": "Hello from Arjun API!"
+    }'
+  ```
+</CodeGroup>
+
+<Response tabs="200">
+```json
+{
+  "id": "doc_abc123",
+  "title": "New Doc",
+  "status": "created"
+}
+```
+</Response>
+
+## Export and Import Options
+
+Export your Arjun docs to various formats or import from external sources.
+
+<Tabs>
+  <Tab title="Markdown Export" icon="file-text">
+    Export docs as Markdown files for GitHub or static sites.
+    
+    ```bash
+    curl -H "Authorization: Bearer YOUR_API_KEY" \
+         https://api.example.com/v1/documents/export/markdown?doc_id=doc_abc123 \
+         -o mydoc.md
+    ```
+  </Tab>
+  <Tab title="PDF Export" icon="file">
+    Generate PDF versions for sharing.
+    
+    ```bash
+    curl -H "Authorization: Bearer YOUR_API_KEY" \
+         https://api.example.com/v1/documents/export/pdf?doc_id=doc_abc123 \
+         -o mydoc.pdf
+    ```
+  </Tab>
+  <Tab title="Import from URL" icon="upload">
+    Import content from a public URL.
+    
+    <ParamField body="source_url" param-type="string" required="true">
+      Public URL to import from.
+    </ParamField>
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  For advanced integrations, explore the full API reference or contact support at support@example.com.
+</Callout>

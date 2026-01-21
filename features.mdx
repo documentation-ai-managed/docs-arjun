@@ -1,0 +1,122 @@
+---
+title: Core Features
+description: Explore the essential features of Arjun that help you organize and manage project documentation effectively.
+---
+
+## Overview
+
+Arjun provides powerful tools to streamline your documentation workflow. You can structure documents hierarchically, track changes with version control, collaborate seamlessly with teams, and find information quickly through advanced search. These features ensure your project docs stay organized and accessible.
+
+<Columns cols={2}>
+  <Card title="Document Structuring" icon="file-text" href="#document-structuring">
+    Organize content with folders, tags, and nested pages.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes and revert to previous versions easily.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share docs and work with your team in real-time.
+  </Card>
+  <Card title="Search" icon="search" href="#search">
+    Find exactly what you need with smart search tools.
+  </Card>
+</Columns>
+
+## Document Structuring Tools
+
+Arjun lets you build a clear document hierarchy using folders and pages. Create nested structures to mirror your project's architecture.
+
+<Steps>
+  <Step title="Create Folders" icon="folder">
+    Navigate to your workspace and click the `+` button to add a folder.
+
+    ```
+    /docs
+    ├── api/
+    │   └── endpoints.mdx
+    └── guides/
+        └── quickstart.mdx
+    ```
+  </Step>
+  <Step title="Add Pages" icon="file">
+    Inside a folder, create new MDX pages with frontmatter for metadata.
+  </Step>
+  <Step title="Tag Content" icon="tag">
+    Assign tags like `api`, `guide` for better organization.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use consistent naming conventions, such as `kebab-case` for file names, to keep your structure intuitive.
+</Callout>
+
+## Version Control Basics
+
+Maintain document history without external tools. Arjun tracks every change automatically.
+
+<CodeGroup tabs="CLI,UI">
+  ```bash
+  arjun commit -m "Add authentication guide"
+  arjun revert HEAD~1
+  arjun diff HEAD
+  ```
+  ```javascript
+  // Programmatic access
+  const history = await arjun.getHistory('quickstart.mdx');
+  console.log(history[0].changes);
+  ```
+</CodeGroup>
+
+You commit changes via CLI or UI, view diffs, and revert as needed. This keeps your docs reliable.
+
+## Collaboration and Sharing
+
+Invite team members and share links securely. Set permissions for view, edit, or admin access.
+
+<Tabs>
+  <Tab title="Invite Users" icon="user-plus">
+    Go to workspace settings and add emails.
+
+    <ParamField path="team" param-type="array" required="true">
+      List of user emails: `["user@example.com", "team@company.com"]`.
+    </ParamField>
+  </Tab>
+  <Tab title="Share Links" icon="share-2">
+    Generate public or private links with expiration.
+
+    ```
+    https://docs.arjun.example.com/project/abc123?expires=2024-12-31
+    ```
+  </Tab>
+</Tabs>
+
+Real-time editing allows multiple users to contribute simultaneously.
+
+<Expandable title="Advanced Permissions" default-open="false">
+  Customize roles:
+
+  | Role     | View | Edit | Admin |
+  |----------|------|------|-------|
+  | Member   | Yes  | Yes  | No    |
+  | Viewer   | Yes  | No   | No    |
+  | Admin    | Yes  | Yes  | Yes   |
+</Expandable>
+
+## Search Functionality
+
+Arjun's search indexes all content, including code blocks and frontmatter. Use filters for tags, dates, or authors.
+
+```mermaid
+graph LR
+    A[Query Input] --> B[Index Scan]
+    B --> C[Rank Results]
+    C --> D[Display Matches]
+```
+
+Search for `authentication` to find related pages instantly. Advanced queries support `tag:api` or `author:john`.
+
+<Callout kind="info">
+  Search updates in real-time as you add content. Enable full-text search in settings for better accuracy.
+</Callout>
+
+These features make Arjun your go-to for project documentation. Start structuring your docs today.

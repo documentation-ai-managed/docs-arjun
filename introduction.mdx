@@ -1,0 +1,98 @@
+---
+title: Introduction to Arjun
+description: Discover Arjun, your default documentation space for organizing and managing project documentation with ease.
+---
+
+## What is Arjun?
+
+Arjun provides a centralized space to organize, manage, and collaborate on your project documentation. You create structured pages, embed code examples, and use interactive components to make your docs engaging and easy to navigate. Start building your knowledge base in minutes without complex setups.
+
+<Callout kind="info">
+  Arjun supports MDX for rich content, including diagrams, tabs, and API examples.
+</Callout>
+
+## Key Features
+
+Arjun offers powerful tools to streamline your documentation workflow.
+
+<Columns cols={3}>
+  <Card title="Interactive Components" icon="components" href="#components">
+    Use tabs, steps, cards, and callouts to create dynamic docs that guide users effectively.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#versioning">
+    Track changes with built-in versioning and changelog support.
+  </Card>
+  <Card title="Team Collaboration" icon="users" href="#collaboration">
+    Share spaces with your team for real-time edits and reviews.
+  </Card>
+</Columns>
+
+## Benefits for Teams
+
+Switch between perspectives to see how Arjun helps different roles.
+
+<Tabs>
+  <Tab title="Developers" icon="code">
+    Embed runnable code examples and API references directly in docs.
+    
+    <CodeGroup tabs="JavaScript,Python">
+    ```javascript
+    // Fetch Arjun docs
+    const response = await fetch('https://api.example.com/docs/intro');
+    const data = await response.json();
+    console.log(data.title); // "Introduction to Arjun"
+    ```
+    ```python
+    import requests
+    response = requests.get('https://api.example.com/docs/intro')
+    data = response.json()
+    print(data['title'])  # "Introduction to Arjun"
+    ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Product Managers" icon="layout">
+    Organize features, roadmaps, and user guides in one searchable space.
+  </Tab>
+  <Tab title="Support Teams" icon="headphones">
+    Create self-service FAQs with expandable sections and quick links.
+  </Tab>
+</Tabs>
+
+## Quick Start
+
+Get up and running with Arjun in three steps.
+
+<Steps>
+  <Step title="Create Your Space" icon="plus">
+    Sign up at `https://app.arjun.dev` and create a new documentation space for your project.
+  </Step>
+  <Step title="Add Your First Page" icon="file-plus">
+    Click "New Page" and start with MDX content. Use the editor for previews.
+  </Step>
+  <Step title="Publish and Share" icon="share-2">
+    Save changes and share the live URL with your team.
+  </Step>
+</Steps>
+
+## Quick Navigation Guide
+
+Jump to essential sections.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Set up your first project in under 5 minutes.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your docs with API keys and roles.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize themes and components.
+  </Card>
+  <Card title="Changelog" icon="git-commit" href="/changelog">
+    Stay updated with the latest releases.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Explore the <a href="/quickstart">Quickstart guide</a> next to build your first doc.
+</Callout>

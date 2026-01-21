@@ -1,0 +1,117 @@
+---
+title: Quickstart Guide
+description: Get started with Arjun by setting up your account and creating your first documentation space quickly.
+---
+
+## Prerequisites
+
+<Callout kind="info">
+
+Before starting, ensure you have:
+- A modern web browser (Chrome, Firefox, Safari `<50>` or Edge)
+- An email address for account verification
+- Optional: GitHub account for version control integration
+
+</Callout>
+
+## Set Up Your Account
+
+Follow these steps to create your Arjun account.
+
+<Steps>
+  <Step title="Visit Signup Page" icon="external-link">
+    Navigate to [https://app.arjun.dev/signup](https://app.arjun.dev/signup).
+  </Step>
+  <Step title="Enter Details" icon="user">
+    Provide your email, name, and a strong password. Verify with the sent email link.
+  </Step>
+  <Step title="Complete Onboarding" icon="check-circle">
+    Select your workspace type (Personal or Team) and configure basic preferences.
+  </Step>
+</Steps>
+
+## Create Your First Documentation Space
+
+Once logged in, create a space to organize your docs.
+
+<Steps>
+  <Step title="Click New Space" icon="plus">
+    From the dashboard, select **New Space** in the top-right corner.
+  </Step>
+  <Step title="Configure Space" icon="settings">
+    Enter a name like `My Project Docs`, add a description, and choose visibility (Public/Private).
+  </Step>
+  <Step title="Publish Space" icon="globe">
+    Click **Create**. Your space is now live at `https://app.arjun.dev/spaces/my-project-docs`.
+  </Step>
+</Steps>
+
+## Add Initial Content
+
+Populate your space with pages using Markdown or MDX.
+
+<Tabs>
+  <Tab title="Markdown Page" icon="file-text">
+    Create a new page and use standard Markdown syntax.
+
+    ````markdown
+    # Welcome to My Docs
+
+    This is your first **Markdown** page.
+
+    ## Features
+    - Easy editing
+    - Real-time preview
+    ```
+    ````
+  </Tab>
+  <Tab title="MDX Page" icon="code">
+    Enable MDX for interactive components.
+
+    ````mdx
+    import { Callout } from '@arjun/components';
+
+    <Callout kind="success">
+      This MDX page uses custom components.
+    </Callout>
+    ```
+    ````
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Use the visual editor for quick drafts or switch to source mode for advanced formatting.
+</Callout>
+
+## Basic Interface Tour
+
+Explore key areas of the Arjun interface.
+
+<Columns cols={3}>
+  <Card title="Sidebar Navigation" icon="menu" href="#sidebar">
+    Access spaces, pages, and settings.
+  </Card>
+  <Card title="Editor Panel" icon="edit-3" href="#editor">
+    Write, preview, and collaborate in real-time.
+  </Card>
+  <Card title="Preview Pane" icon="eye" href="#preview">
+    See live renders with syntax highlighting.
+  </Card>
+</Columns>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your spaces with API keys and OAuth.
+  </Card>
+  <Card title="Advanced Features" icon="sparkles" href="/features">
+    Dive into custom domains and integrations.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+  - **Signup email not received?** Check spam folder or resend verification.
+  - **Space not visible?** Ensure privacy settings match your needs.
+  - **Editor lagging?** Clear browser cache or try incognito mode.
+</Expandable>

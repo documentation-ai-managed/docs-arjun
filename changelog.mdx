@@ -1,0 +1,133 @@
+---
+title: Changelog
+description: Review the version history of Arjun, including recent updates and improvements.
+---
+
+## Latest Release Notes
+
+Stay current with Arjun's evolution. You access the most recent changes here, organized by version. Each release delivers new capabilities for managing your project documentation effectively.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added real-time collaboration, allowing multiple users to edit documents simultaneously.
+- Introduced AI-powered search to quickly find content across your documentation space.
+- New template system for consistent project documentation layouts.
+
+## Improvements
+
+- Enhanced performance for large documentation sites with optimized rendering.
+- Better mobile responsiveness for viewing docs on any device.
+
+## Bug Fixes
+
+- Fixed sync issues when updating documents from external sources.
+- Resolved authentication errors during session timeouts.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Custom domains support for hosting your documentation at your own URL.
+- Integrated analytics dashboard to track document views and engagement.
+
+## Improvements
+
+- Streamlined import process from Markdown, Notion, and GitHub repositories.
+- Updated UI with your brand color `{#3B82F6}` for a cohesive look.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## Initial Release
+
+- Core documentation workspace with unlimited pages and versioning.
+- Full-text search and tagging system for organized content.
+- API access at `https://api.example.com` for programmatic updates.
+
+## Breaking Changes
+
+- Migrated to new authentication flow; update your integrations.
+
+</Update>
+
+## Version History Overview
+
+Arjun releases follow semantic versioning. You receive patch updates weekly, minor releases monthly, and major versions quarterly. Check the full history on GitHub.
+
+<Callout kind="info">
+Subscribe to our GitHub releases for instant notifications on new versions.
+</Callout>
+
+## Upcoming Features
+
+Explore what's next for Arjun. These enhancements focus on automation and integrations.
+
+<Columns cols={2}>
+  <Card title="Version Control Integration" icon="git-branch" href="https://github.com/example/arjun">
+    Direct GitHub and GitLab sync for seamless workflows.
+  </Card>
+  <Card title="Advanced Permissions" icon="shield" href="/configuration">
+    Granular role-based access for teams.
+  </Card>
+  <Card title="Export to PDF" icon="file-text" href="#">
+    One-click exports with custom styling.
+  </Card>
+  <Card title="Webhook Support" icon="zap" href="#">
+    Real-time notifications to `https://your-webhook-url.com/webhook`.
+  </Card>
+</Columns>
+
+## Upgrade Instructions
+
+Follow these steps to update Arjun safely.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+
+    Export your documentation:
+
+````bash
+arjun export --all --output ./backup
+````
+
+  </Step>
+  <Step title="Check Compatibility" icon="check-circle">
+
+    Review the release notes above for breaking changes.
+
+  </Step>
+  <Step title="Install Latest Version" icon="download">
+
+    <Tabs>
+      <Tab title="npm">
+````bash
+npm update arjun
+````
+      </Tab>
+      <Tab title="Docker">
+````bash
+docker pull example/arjun:latest
+````
+      </Tab>
+    </Tabs>
+
+  </Step>
+  <Step title="Verify Installation" icon="play">
+    Run `arjun --version` to confirm `v1.2.0`.
+  </Step>
+</Steps>
+
+## Key Changes Summary
+
+| Version | Date       | Key Changes                  |
+|---------|------------|------------------------------|
+| v1.2.0 | 2024-10-15 | Collaboration, AI search    |
+| v1.1.0 | 2024-09-20 | Custom domains, analytics   |
+| v1.0.0 | 2024-08-10 | Initial release, API        |
+
+You benefit from these updates by running `arjun update` regularly. For custom builds, visit the [configuration page](/configuration).
